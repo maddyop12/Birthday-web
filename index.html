@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Anshi | A Special Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600&display=swap');
+        
+        body { 
+            background: radial-gradient(circle at center, #1a0b12 0%, #050505 100%); 
+            color: #fdfdfd; 
+            font-family: 'Outfit', sans-serif; 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            overflow: hidden;
+        }
+        
+        .glass { 
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .text-romantic { font-family: 'Playfair Display', serif; }
+        .hidden { display: none; }
+        
+        .fade-in { animation: fadeIn 1.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- Container -->
+    <div id="story-container" class="max-w-md w-full p-8 text-center">
+        
+        <!-- Scene 1 -->
+        <div id="scene1" class="space-y-6">
+            <h1 class="text-5xl text-romantic text-pink-300">Anshi</h1>
+            <p class="text-lg text-gray-300 italic">"There are moments in life that feel a little more magical than others..."</p>
+            <button onclick="showScene(2)" class="mt-8 px-8 py-3 bg-pink-600 rounded-full hover:bg-pink-500 transition-all shadow-lg shadow-pink-900/20">Begin the journey</button>
+        </div>
+
+        <!-- Scene 2 -->
+        <div id="scene2" class="hidden glass p-8 rounded-3xl space-y-6 fade-in">
+            <h2 class="text-3xl text-romantic">Why today is different</h2>
+            <p class="leading-relaxed text-gray-200">Today isn't just about a date on the calendar. It’s a celebration of the person who makes the world brighter just by being in it.</p>
+            <button onclick="showScene(3)" class="text-pink-400 hover:text-pink-200 underline underline-offset-4">Continue...</button>
+        </div>
+
+        <!-- Scene 3 -->
+        <div id="scene3" class="hidden glass p-8 rounded-3xl space-y-6 fade-in">
+            <h2 class="text-3xl text-romantic text-pink-300">My confession</h2>
+            <p class="leading-relaxed text-gray-200">You have this beautiful way of making everything feel better. More than a friend, you are the light in my day and the best part of my thoughts.</p>
+            <button onclick="showScene(4)" class="px-6 py-2 border border-pink-500 rounded-full hover:bg-pink-500 transition-all">Tell me more</button>
+        </div>
+
+        <!-- Scene 4 -->
+        <div id="scene4" class="hidden space-y-6 fade-in">
+            <h2 class="text-4xl text-romantic font-bold gradient-text text-pink-400">Happy Birthday, Anshi ❤️</h2>
+            <p class="text-xl text-gray-100">May your day be filled with as much joy, love, and light as you have given to me.</p>
+            <div class="mt-10">
+                <p class="text-sm text-gray-500 uppercase tracking-widest">With all my heart</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showScene(sceneNumber) {
+            // Hide all scenes
+            document.querySelectorAll('#story-container > div').forEach(div => div.classList.add('hidden'));
+            // Show selected scene
+            const scene = document.getElementById('scene' + sceneNumber);
+            scene.classList.remove('hidden');
+            scene.classList.add('fade-in');
+        }
+    </script>
+</body>
+</html>
